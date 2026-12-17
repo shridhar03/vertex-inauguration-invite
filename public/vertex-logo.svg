@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 72" fill="none">
+  <defs>
+    <linearGradient id="vlogo-navy" x1="4" y1="6" x2="36" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="45%" stop-color="#233375"/>
+      <stop offset="100%" stop-color="#15204C"/>
+    </linearGradient>
+    <linearGradient id="vlogo-gold" x1="68" y1="6" x2="36" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAE596"/>
+      <stop offset="50%" stop-color="#E5B84B"/>
+      <stop offset="100%" stop-color="#B68520"/>
+    </linearGradient>
+  </defs>
+  <polygon points="6,8 25,18 36,42 36,64" fill="url(#vlogo-navy)"/>
+  <polygon points="66,8 47,18 36,42 36,64" fill="url(#vlogo-gold)"/>
+  <text x="86" y="38" fill="#F8FAFC" font-family="'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif" font-weight="700" font-size="30" letter-spacing="4">VERTEX</text>
+  <text x="87" y="57" fill="#E5B84B" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="600" font-size="11.5" letter-spacing="5.2">TECHNOLOGIES</text>
+</svg>

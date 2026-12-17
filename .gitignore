@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+
+# Protect sensitive business certificates & raw documents containing PAN/Bank info
+*.pdf
+WhatsApp Image*.jpeg

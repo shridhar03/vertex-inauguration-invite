@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ivory: #faf8f4;
+    --cream-card: #ffffff;
+    --navy: #182458;
+    --navy-deep: #0f183d;
+    --gold: #c8962e;
+    --gold-light: #e5b84b;
+    --ink: #141e38;
+    --muted: #556078;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #faf8f4;
+    color: #141e38;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    overflow-x: clip;
+  }
+
+  .font-display {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Subtle paper & fine architectural dot pattern matching brand screenshots */
+.paper-grid {
+  background-color: #faf8f4;
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(24, 36, 88, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 36, 88, 0.04) 1px, transparent 1px);
+}
+
+.invitation-card {
+  background: #ffffff;
+  border: 1px solid rgba(200, 150, 46, 0.28);
+  box-shadow: 0 18px 50px -18px rgba(24, 36, 88, 0.11);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
