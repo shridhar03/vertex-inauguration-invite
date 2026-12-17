@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="vt-gold" x1="528" y1="0" x2="264" y2="467" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B98B36"/>
+      <stop offset="45%" stop-color="#F3D97A"/>
+      <stop offset="100%" stop-color="#D1AE50"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#FAF8F4"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#E2D8C5" stroke-width="1.5"/>
+  <g transform="translate(9 11.4) scale(0.0871)">
+    <polygon points="0,0 164,72 264,254 264,467" fill="#0D1427"/>
+    <polygon points="528,0 364,72 264,254 264,467" fill="url(#vt-gold)"/>
+  </g>
+</svg>
