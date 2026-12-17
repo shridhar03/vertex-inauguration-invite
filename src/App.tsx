@@ -5,6 +5,7 @@ import { LogoIntro } from './components/LogoIntro';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SaveTheDate } from './components/SaveTheDate';
+import { TechShowcase } from './components/TechShowcase';
 import { ClassOverview } from './components/ClassOverview';
 import { EventAndVenue } from './components/EventAndVenue';
 import { Footer } from './components/Footer';
@@ -72,6 +73,7 @@ export const App: React.FC = () => {
       <main id="main-content">
         <HeroSection key={heroKey} />
         <SaveTheDate />
+        <TechShowcase />
         <ClassOverview />
         <EventAndVenue />
       </main>
