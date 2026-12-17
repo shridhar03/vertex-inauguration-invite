@@ -6,6 +6,7 @@ import { VertexLogo } from './VertexLogo';
 const NAV_LINKS = [
   { label: 'Invitation', href: '#invitation' },
   { label: 'Save the Date', href: '#save-the-date' },
+  { label: 'Technology', href: '#technology' },
   { label: 'Courses', href: '#courses' },
   { label: 'Event & Venue', href: '#event-venue' },
 ];
