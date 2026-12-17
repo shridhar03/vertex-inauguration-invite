@@ -1,6 +1,14 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { SITE_CONFIG } from '../config/siteConfig';
+import {
+  GOLD_UPPER_FACET,
+  GOLD_WING,
+  LOGO_COLORS,
+  LOGO_VIEWBOX,
+  NAVY_WING,
+  VERTEX_POINT,
+} from './logoGeometry';
 
 interface VertexLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -30,57 +38,54 @@ export const VertexLogo: React.FC<VertexLogoProps> = ({
   const s = SIZE_MAP[size];
   const uid = React.useId();
 
-  const titleColor = tone === 'light-on-dark' ? 'text-white' : 'text-[#141E38]';
-  const subColor = tone === 'light-on-dark' ? 'text-[#F3D678]' : 'text-[#B88622]';
+  const titleColor = tone === 'light-on-dark' ? 'text-white' : 'text-[#0F152B]';
+  const subColor = tone === 'light-on-dark' ? 'text-[#F3D678]' : 'text-[#CEAD48]';
 
   return (
     <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className={`${s.icon} shrink-0`}>
+      <svg viewBox={LOGO_VIEWBOX} fill="none" aria-hidden="true" className={`${s.icon} shrink-0 overflow-visible`}>
         <defs>
-          <linearGradient id={`vt-l-${uid}`} x1="8" y1="8" x2="32" y2="56" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#273A84" />
-            <stop offset="100%" stopColor="#162150" />
-          </linearGradient>
-          <linearGradient id={`vt-r-${uid}`} x1="56" y1="8" x2="32" y2="56" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#F3D678" />
-            <stop offset="52%" stopColor="#D8A438" />
-            <stop offset="100%" stopColor="#AA7B1A" />
+          <linearGradient id={`vt-r-${uid}`} x1="528" y1="0" x2="264" y2="467" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={LOGO_COLORS.goldDeep} />
+            <stop offset="45%" stopColor={LOGO_COLORS.goldLight} />
+            <stop offset="100%" stopColor={LOGO_COLORS.goldMid} />
           </linearGradient>
         </defs>
         {play && (
           <motion.circle
-            cx="32"
-            cy="50"
-            r="16"
-            fill="#F3D678"
+            cx={VERTEX_POINT.x}
+            cy={VERTEX_POINT.y - 40}
+            r="120"
+            fill={LOGO_COLORS.goldLight}
             initial={{ opacity: 0, scale: 0 }}
             whileInView={{ opacity: [0, 0.55, 0.18], scale: [0, 1.3, 1] }}
             viewport={{ once: true }}
             transition={{ duration: 1.6, delay: 0.9 }}
-            style={{ filter: 'blur(6px)', transformOrigin: '32px 50px' }}
+            style={{ filter: 'blur(40px)', transformOrigin: `${VERTEX_POINT.x}px ${VERTEX_POINT.y - 40}px` }}
           />
         )}
         <motion.polygon
-          points="6,8 24,18 32,38 32,57"
-          fill={`url(#vt-l-${uid})`}
-          initial={play ? { opacity: 0, x: -10, y: -6 } : false}
+          points={NAVY_WING}
+          fill={tone === 'light-on-dark' ? '#FFFFFF' : LOGO_COLORS.navy}
+          initial={play ? { opacity: 0, x: -80, y: -50 } : false}
           whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
         />
-        <motion.polygon
-          points="58,8 40,18 32,38 32,57"
-          fill={`url(#vt-r-${uid})`}
-          initial={play ? { opacity: 0, x: 10, y: -6 } : false}
+        <motion.g
+          initial={play ? { opacity: 0, x: 80, y: -50 } : false}
           whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.62, ease: [0.16, 1, 0.3, 1] }}
-        />
+        >
+          <polygon points={GOLD_WING} fill={`url(#vt-r-${uid})`} />
+          <polygon points={GOLD_UPPER_FACET} fill="#FFFFFF" opacity={0.1} />
+        </motion.g>
         {play && (
           <motion.path
-            d="M6 8 L24 18 L32 38 L40 18 L58 8 L32 57 Z"
-            stroke="#F3D678"
-            strokeWidth={1}
+            d={`M${NAVY_WING.replace(/ /g, ' L')} Z M${GOLD_WING.replace(/ /g, ' L')} Z`}
+            stroke={LOGO_COLORS.goldLight}
+            strokeWidth={6}
             strokeLinejoin="round"
             pathLength={1}
             strokeDasharray="1 1"
@@ -94,10 +99,10 @@ export const VertexLogo: React.FC<VertexLogoProps> = ({
 
       {showText && (
         <span className="flex flex-col leading-none text-left">
-          <span className={`font-display font-bold ${titleColor} ${s.title}`}>
+          <span className={`font-logo font-semibold ${titleColor} ${s.title}`}>
             {SITE_CONFIG.brand.shortName}
           </span>
-          <span className={`mt-1 font-semibold ${subColor} ${s.sub}`}>
+          <span className={`font-logo mt-1 font-medium ${subColor} ${s.sub}`}>
             {SITE_CONFIG.brand.subName}
           </span>
         </span>

@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { InvitationGate } from './components/InvitationGate';
+import { LogoIntro } from './components/LogoIntro';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SaveTheDate } from './components/SaveTheDate';
@@ -20,6 +21,15 @@ export const App: React.FC = () => {
     }
   });
 
+  // Vertex logo loading animation, shown right after the invitation is opened
+  const [showIntro, setShowIntro] = useState(false);
+  // Remount the hero when the intro ends so its entrance animation plays in view
+  const [heroKey, setHeroKey] = useState(0);
+  const endIntro = useCallback(() => {
+    setShowIntro(false);
+    setHeroKey((k) => k + 1);
+  }, []);
+
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 140,
@@ -37,6 +47,8 @@ export const App: React.FC = () => {
 
   const handleOpenGate = () => {
     setGateOpened(true);
+    setShowIntro(true);
+    window.scrollTo(0, 0);
     try {
       sessionStorage.setItem(GATE_SESSION_KEY, '1');
     } catch {
@@ -54,10 +66,11 @@ export const App: React.FC = () => {
       />
 
       <InvitationGate isOpen={gateOpened} onOpen={handleOpenGate} />
+      <LogoIntro show={showIntro} onDone={endIntro} />
       <Navbar />
 
       <main id="main-content">
-        <HeroSection />
+        <HeroSection key={heroKey} />
         <SaveTheDate />
         <ClassOverview />
         <EventAndVenue />
